@@ -1,0 +1,14 @@
+# ferramentas locais de montagem
+_construcao/
+
+# Python e Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
