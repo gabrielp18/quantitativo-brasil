@@ -21,8 +21,6 @@
 
 ---
 
-Sou Gabriel Pires e trabalho com crédito. No LinkedIn eu publico o que medi em dado público sobre crédito privado, renda fixa e risco, sempre com uma pergunta de quem investe e uma posição minha no fim, e cada post ganha no site um artigo completo, com as fórmulas, os gráficos e os cuidados que não cabem em três mil caracteres. Este repositório guarda a terceira parte, o notebook, para quem quer ver a conta funcionando, mudar uma hipótese e conferir se a conclusão continua de pé.
-
 ## Os notebooks
 
 <table>
