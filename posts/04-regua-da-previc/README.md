@@ -10,7 +10,9 @@
 
 **O que o notebook faz.** A conta em cinco passos, com o dado que o Banco Central publica, conferida contra a tabela que a PREVIC publicou em 2026. Diferente dos outros notebooks do repositório, aqui nada é sintético.
 
-$$\text{taxa parâmetro}_{2027} = f \cdot \bar z_{\text{obs}} + (1-f)\, z_{\text{hoje}} \qquad D_{\text{regulatória}} = D\,(1-f)$$
+```math
+\text{taxa parâmetro}_{2027} = f \cdot \bar z_{\text{obs}} + (1-f)\, z_{\text{hoje}} \qquad D_{\text{regulatória}} = D\,(1-f)
+```
 
 <p align="center"><img src="img/fig2_gabarito_2026.png" width="720" alt="Tabela de 2026 publicada pela PREVIC contra a conta feita com os negócios de NTN-B do Selic, com o erro de cada prazo em pontos-base"></p>
 
