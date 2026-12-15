@@ -12,3 +12,7 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# dados baixados pelos notebooks (o notebook baixa de novo do Banco Central)
+posts/*/dados/selic/
+posts/*/dados/ipca.json
