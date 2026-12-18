@@ -13,6 +13,8 @@ venv/
 Thumbs.db
 desktop.ini
 
-# dados baixados pelos notebooks (o notebook baixa de novo do Banco Central)
+# dados baixados pelos notebooks (o notebook baixa de novo do Banco Central e do Tesouro)
 posts/*/dados/selic/
 posts/*/dados/ipca.json
+posts/*/dados/cdi_*.json
+posts/*/dados/PrecoTaxaTesouroDireto.csv

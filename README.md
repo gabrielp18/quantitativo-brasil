@@ -48,6 +48,14 @@
       <p>A taxa parâmetro de abril já pode ser calculada hoje. Cinco passos, dos negócios de NTN-B no Selic à duração regulatória do passivo, conferidos contra a tabela de 2026.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="posts/05-vasicek-cir-no-cdi/"><img src="posts/05-vasicek-cir-no-cdi/img/fig3_ltn.png" alt="Curva de LTN contra o Vasicek com a média histórica e com a média do mercado"></a>
+      <p><b>05 · Vasicek e CIR no CDI</b><br><sub>18/12/2026 · juros · dado real</sub></p>
+      <p>Quanto tempo o CDI leva para voltar à média, e que preço isso dá a cada LTN? Os dois modelos por máxima verossimilhança exata, o bootstrap da meia-vida e o preço conferido contra o Tesouro Direto.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 | Post | O que o notebook faz | Abrir |
@@ -56,10 +64,11 @@
 | **02 · % do CDI contra CDI+**<br><sub>10/12/2026</sub> | Converte uma cotação na outra pela fórmula exata e pela aproximação logarítmica, monta a grade de 6% a 15% de CDI, carrega R\$ 1 milhão em cada papel num ciclo de juro dia a dia, simula cinco mil ciclos do Copom e mede o efeito do nível do juro no preço do papel | [notebook](posts/02-percentual-do-cdi-contra-cdi-mais/percentual_do_cdi_contra_cdi_mais.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/02-percentual-do-cdi-contra-cdi-mais/percentual_do_cdi_contra_cdi_mais.ipynb) · [artigo](https://credieco.gabrielppires.com/artigos/percentual-do-cdi-contra-cdi-mais/) |
 | **03 · LCRS, a régua de liquidez**<br><sub>12/12/2026</sub> | Monta o balanço de 216 instituições sintéticas, aplica o LCRS da Resolução BCB 614 com os três cenários de hipótese, abre a conta de cada grupo, mede o peso do artigo 14 sobre o CDB de plataforma, testa a sensibilidade à parte da renda fixa em título público e confere a razão simples que o investidor pode calcular | [notebook](posts/03-lcrs-regua-de-liquidez/lcrs_regua_de_liquidez.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/03-lcrs-regua-de-liquidez/lcrs_regua_de_liquidez.ipynb) · [artigo](https://credieco.gabrielppires.com/artigos/lcrs-regua-de-liquidez-bancos-medios/) |
 | **04 · A taxa parâmetro da PREVIC de 2027**<br><sub>17/12/2026</sub> | Baixa os negócios de NTN-B do Selic, calcula a taxa de cada negócio pelo fluxo do título, ajusta uma curva de Svensson a cada pregão, tira a média de cinco anos da PREVIC e confere contra a tabela de 2026, projeta a taxa parâmetro de 2027 com a curva de hoje e mede a duração regulatória do passivo de um plano BD | [notebook](posts/04-regua-da-previc/regua_da_previc.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/04-regua-da-previc/regua_da_previc.ipynb) · [artigo](https://credieco.gabrielppires.com/artigos/regua-da-previc-sobe-em-2027/) |
+| **05 · Vasicek e CIR no CDI**<br><sub>18/12/2026</sub> | Baixa o CDI diário desde 2003, estima o Vasicek pela regressão que é a sua máxima verossimilhança exata e o CIR pela densidade qui-quadrado não central, mede a meia-vida com um bootstrap, dá o preço de cada LTN em fórmula fechada, acha a média que reproduz os preços do Tesouro Direto, confere a fórmula com 200 mil caminhos de Monte Carlo e testa fora da amostra quem previu melhor o CDI desde 2008 | [notebook](posts/05-vasicek-cir-no-cdi/vasicek_cir_no_cdi.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/05-vasicek-cir-no-cdi/vasicek_cir_no_cdi.ipynb) · [artigo](https://credieco.gabrielppires.com/artigos/cdi-volta-a-media-e-o-preco-da-ltn/) |
 
 ## Dado sintético e dado público
 
-O notebook 04 usa dado real, porque tudo o que ele precisa é público e aberto: os negócios de título público que o Banco Central publica no Selic, a série do IPCA no SGS e as tabelas que a PREVIC publica em portaria. Ele baixa os arquivos na primeira execução e confere o resultado contra a tabela publicada, de modo que o leitor vê a conta bater com o número oficial.
+Os notebooks 04 e 05 usam dado real, porque tudo o que eles precisam é público e aberto. O 04 usa os negócios de título público que o Banco Central publica no Selic, a série do IPCA no SGS e as tabelas que a PREVIC publica em portaria, e o 05 usa o CDI diário do SGS e o histórico de preços e taxas do Tesouro Direto. Cada um baixa os arquivos na primeira execução e confere o resultado contra um número publicado, de modo que o leitor vê a conta bater com o número oficial.
 
 Os notebooks 01 a 03 usam dado sintético. Os artigos deles usam dado real, do Informe Mensal de FIDC da CVM, do CDI diário e do balancete que o Banco Central publica, mas parte desses dados pede download manual e parte tem regras de uso que não deixam redistribuir. Nos notebooks troquei o dado por um gerador que imita a mecânica de cada problema, e isso traz duas vantagens, porque o notebook roda em qualquer lugar sem baixar nada e porque dá para ver o método funcionar num mundo em que eu sei qual é a resposta certa.
 
@@ -76,7 +85,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Os notebooks só usam numpy, pandas e matplotlib, sem biblioteca de aprendizado de máquina. A regressão logística, a AUC, o bootstrap e a curva de Svensson estão escritos à mão em poucas linhas, para que a conta fique à vista de quem lê. Cada um roda do começo ao fim em menos de dois minutos e grava os gráficos na pasta `img/` ao lado.
+Os notebooks usam numpy, pandas e matplotlib, e o 05 também usa o scipy, para a qui-quadrado não central e o otimizador, sem biblioteca de aprendizado de máquina. A regressão logística, a AUC, o bootstrap, a curva de Svensson e o Monte Carlo estão escritos à mão em poucas linhas, para que a conta fique à vista de quem lê. Cada um roda do começo ao fim em menos de dois minutos e grava os gráficos na pasta `img/` ao lado.
 
 ## Como cada notebook é escrito
 
@@ -92,8 +101,9 @@ quantitativo-brasil/
     │   └── img/                              gráficos gerados pelo notebook
     ├── 02-percentual-do-cdi-contra-cdi-mais/
     ├── 03-lcrs-regua-de-liquidez/
-    └── 04-regua-da-previc/
-        └── dados/                            tabelas da PREVIC (o resto é baixado do Banco Central)
+    ├── 04-regua-da-previc/
+    │   └── dados/                            tabelas da PREVIC (o resto é baixado do Banco Central)
+    └── 05-vasicek-cir-no-cdi/                o CDI e os preços do Tesouro Direto são baixados na primeira execução
 ```
 
 ## Aviso
