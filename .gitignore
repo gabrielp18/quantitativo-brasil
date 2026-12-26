@@ -18,3 +18,5 @@ posts/*/dados/selic/
 posts/*/dados/ipca.json
 posts/*/dados/cdi_*.json
 posts/*/dados/PrecoTaxaTesouroDireto.csv
+posts/*/dados/sgs_*.json
+posts/*/dados/focus_*.json

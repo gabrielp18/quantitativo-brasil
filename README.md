@@ -60,6 +60,14 @@
       <p>Quanto cada título do Tesouro perde por ponto-base, e onde a duration erra num choque de 100? O fluxo de cada LTN, NTN-F e NTN-B, o DV01 de um milhão aplicado e o título inteiro refeito como gabarito.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="posts/07-repasse-do-dolar/"><img src="posts/07-repasse-do-dolar/img/fig4_conta_de_hoje.png" alt="Contribuição do dólar de cada mês de 2026 ao IPCA de dezembro de 2026 a novembro de 2027, com novembro somando 1,19 ponto"></a>
+      <p><b>07 · O repasse do dólar ao IPCA</b><br><sub>31/12/2026 · inflação e câmbio · dado real</sub></p>
+      <p>Quanto do salto do dólar de novembro chega ao IPCA, e o Focus já pôs isso na conta? Projeções locais desde 2003, o repasse por grupo de preços, a conta do dólar de cada mês e o teste fora da amostra do erro do Focus.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 | Post | O que o notebook faz | Abrir |
@@ -70,10 +78,11 @@
 | **04 · A taxa parâmetro da PREVIC de 2027**<br><sub>17/12/2026</sub> | Baixa os negócios de NTN-B do Selic, calcula a taxa de cada negócio pelo fluxo do título, ajusta uma curva de Svensson a cada pregão, tira a média de cinco anos da PREVIC e confere contra a tabela de 2026, projeta a taxa parâmetro de 2027 com a curva de hoje e mede a duração regulatória do passivo de um plano BD | [notebook](posts/04-regua-da-previc/regua_da_previc.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/04-regua-da-previc/regua_da_previc.ipynb) · [artigo](https://credieco.gabrielppires.com/artigos/regua-da-previc-sobe-em-2027/) |
 | **05 · Vasicek e CIR no CDI**<br><sub>18/12/2026</sub> | Baixa o CDI diário desde 2003, estima o Vasicek pela regressão que é a sua máxima verossimilhança exata e o CIR pela densidade qui-quadrado não central, mede a meia-vida com um bootstrap, dá o preço de cada LTN em fórmula fechada, acha a média que reproduz os preços do Tesouro Direto, confere a fórmula com 200 mil caminhos de Monte Carlo e testa fora da amostra quem previu melhor o CDI desde 2008 | [notebook](posts/05-vasicek-cir-no-cdi/vasicek_cir_no_cdi.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/05-vasicek-cir-no-cdi/vasicek_cir_no_cdi.ipynb) · [artigo](https://credieco.gabrielppires.com/artigos/cdi-volta-a-media-e-o-preco-da-ltn/) |
 | **06 · DV01 e duration no Tesouro**<br><sub>23/12/2026</sub> | Monta o fluxo de cada LTN, NTN-F, NTN-B e NTN-B Principal do Tesouro Direto na convenção de 252 dias úteis, confere o preço contra o PU publicado e o VNA implícito, calcula a duration de Macaulay, a duration modificada, o DV01 e a convexidade de cada vencimento, refaz o preço do título inteiro num choque de 100 pontos-base contra a aproximação e mede quantas vezes a taxa andou isso em um mês desde 2005 | [notebook](posts/06-dv01-e-duration/dv01_e_duration.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/06-dv01-e-duration/dv01_e_duration.ipynb) · [artigo](https://gabrielppires.com/artigos/dv01-e-duration-do-tesouro/) |
+| **07 · O repasse do dólar ao IPCA**<br><sub>31/12/2026</sub> | Baixa a PTAX, o IPCA e seus grupos, o atacado, as commodities e a atividade do SGS e o Focus da API de expectativas, estima o repasse por projeções locais de 1 a 24 meses com erro-padrão de Newey e West, separa o choque isolado para somar o efeito do dólar de cada mês de 2026 e testa fora da amostra, desde 2010, se o dólar passado prevê o erro do Focus | [notebook](posts/07-repasse-do-dolar/repasse_do_dolar.ipynb) · [Colab](https://colab.research.google.com/github/gabrielp18/quantitativo-brasil/blob/main/posts/07-repasse-do-dolar/repasse_do_dolar.ipynb) · [artigo](https://gabrielppires.com/artigos/repasse-do-dolar-e-o-focus/) |
 
 ## Dado sintético e dado público
 
-Os notebooks 04, 05 e 06 usam dado real, porque tudo o que eles precisam é público e aberto. O 04 usa os negócios de título público que o Banco Central publica no Selic, a série do IPCA no SGS e as tabelas que a PREVIC publica em portaria, o 05 usa o CDI diário do SGS e o histórico de preços e taxas do Tesouro Direto, e o 06 usa o mesmo histórico do Tesouro Direto. Cada um baixa os arquivos na primeira execução e confere o resultado contra um número publicado, de modo que o leitor vê a conta bater com o número oficial.
+Os notebooks 04 a 07 usam dado real, porque tudo o que eles precisam é público e aberto. O 04 usa os negócios de título público que o Banco Central publica no Selic, a série do IPCA no SGS e as tabelas que a PREVIC publica em portaria, o 05 usa o CDI diário do SGS e o histórico de preços e taxas do Tesouro Direto, o 06 usa o mesmo histórico do Tesouro Direto, e o 07 usa as séries de preço, câmbio e atividade do SGS e o Focus. Cada um baixa os arquivos na primeira execução e confere o resultado contra um número publicado, de modo que o leitor vê a conta bater com o número oficial.
 
 Os notebooks 01 a 03 usam dado sintético. Os artigos deles usam dado real, do Informe Mensal de FIDC da CVM, do CDI diário e do balancete que o Banco Central publica, mas parte desses dados pede download manual e parte tem regras de uso que não deixam redistribuir. Nos notebooks troquei o dado por um gerador que imita a mecânica de cada problema, e isso traz duas vantagens, porque o notebook roda em qualquer lugar sem baixar nada e porque dá para ver o método funcionar num mundo em que eu sei qual é a resposta certa.
 
@@ -109,7 +118,8 @@ quantitativo-brasil/
     ├── 04-regua-da-previc/
     │   └── dados/                            tabelas da PREVIC (o resto é baixado do Banco Central)
     ├── 05-vasicek-cir-no-cdi/                o CDI e os preços do Tesouro Direto são baixados na primeira execução
-    └── 06-dv01-e-duration/                   os preços do Tesouro Direto são baixados na primeira execução
+    ├── 06-dv01-e-duration/                   os preços do Tesouro Direto são baixados na primeira execução
+    └── 07-repasse-do-dolar/                  as séries do SGS e o Focus são baixados na primeira execução
 ```
 
 ## Aviso
